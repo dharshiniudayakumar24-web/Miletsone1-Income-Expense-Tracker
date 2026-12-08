@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Income and Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <h2>Fintracker</h2>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+
+            <a href="#transactions" class="nav-link">
+                <i class="fa-solid fa-receipt"></i>
+                Transactions
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i class="fa-solid fa-circle-question"></i>
+                <h4>Need help?</h4>
+                <p>Manage your money smarter with Finora.</p>
+            </div>
+
+            <p class="version">FINORA DASHBOARD v1.0</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Income and Expense Tracker</h2>
+                <p>Welcome back! Here's your financial summary.</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="today-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="today-date"></span>
+                </div>
+
+                <button class="icon-button" id="export-btn" title="Export CSV">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">U</div>
+                    <div>
+                        <strong>My Account</strong>
+                        <small>Personal Finance</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>Total Balance</span>
+                        <div class="summary-icon purple">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="total-balance">₹0.00</h2>
+                    <p class="card-note">Income minus expenses</p>
+                </div>
+
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>Total Income</span>
+                        <div class="summary-icon green">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="total-income">₹0.00</h2>
+                    <p class="card-note">Your total earnings</p>
+                </div>
+
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>Total Expenses</span>
+                        <div class="summary-icon red">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="total-expense">₹0.00</h2>
+                    <p class="card-note">Your total spending</p>
+                </div>
+
+
+                <div class="summary-card">
+                    <div class="card-top">
+                        <span>Savings Rate</span>
+                        <div class="summary-icon orange">
+                            <i class="fa-solid fa-piggy-bank"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="savings-rate">0%</h2>
+                    <p class="card-note">Income saved after expenses</p>
+                </div>
+
+            </div>
+
+
+            <!-- CHARTS -->
+            <section id="analytics" class="charts-grid">
+
+                <div class="panel chart-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Financial Overview</h3>
+                            <p>Income vs expenses over time</p>
+                        </div>
+
+                        <select id="chart-period" class="small-select">
+                            <option value="6">Last 6 months</option>
+                            <option value="12">Last 12 months</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="panel chart-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Expense Breakdown</h3>
+                            <p>Spending by category</p>
+                        </div>
+                    </div>
+
+                    <div class="donut-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                    <div id="category-legend" class="category-legend"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRANSACTION FORM -->
+            <section class="panel form-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3 id="form-heading">Add New Transaction</h3>
+                        <p>Record your income or expenses</p>
+                    </div>
+
+                    <span class="form-badge">
+                        <i class="fa-solid fa-plus"></i> New Entry
+                    </span>
+                </div>
+
+
+                <form id="transaction-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <input
+                                type="text"
+                                id="description"
+                                placeholder="e.g. Monthly Salary"
+                                maxlength="80"
+                                required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="amount">Amount (₹)</label>
+                            <input
+                                type="number"
+                                id="amount"
+                                placeholder="Enter amount"
+                                min="0.01"
+                                step="0.01"
+                                required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="type">Transaction Type</label>
+                            <select id="type" required>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="Salary">Salary</option>
+                                <option value="Business">Business</option>
+                                <option value="Investment">Investment</option>
+                                <option value="Food">Food</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Education">Education</option>
+                                <option value="Health">Health</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+                        <p id="form-message" role="status"></p>
+
+                        <button type="button" id="cancel-btn" class="cancel-btn" hidden>
+                            Cancel
+                        </button>
+
+                        <button type="submit" id="submit-btn" class="primary-btn">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Transaction
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- TRANSACTION HISTORY -->
+            <section id="transactions" class="panel transaction-panel">
+
+                <div class="panel-header transaction-header">
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Track and manage your transactions</p>
+                    </div>
+
+                    <div class="transaction-controls">
+
+                        <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Search transactions...">
+
+                        <select id="filter-type">
+                            <option value="all">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expenses</option>
+                        </select>
+
+                        <select id="filter-month">
+                            <option value="all">All Months</option>
+                        </select>
+
+                    </div>
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transaction-list"></tbody>
+                    </table>
+
+                </div>
+
+                <div id="empty-message" class="empty-message" hidden>
+                    <i class="fa-solid fa-receipt"></i>
+                    <h3>No transactions found</h3>
+                    <p>Add a transaction to see your financial activity here.</p>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 Finora. Personal Finance Management Dashboard.</p>
+            <p>Manage your money. Build your future.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- APPLICATION JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
